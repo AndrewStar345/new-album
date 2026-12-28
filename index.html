@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#05070c">
+    <meta name="description" content="Andrew Star — New Album. Release: January 29, 2027. Coming soon.">
+    <!-- Open Graph / Social Media Preview (WhatsApp, Instagram, X, Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ANDREW STAR — NEW ALBUM">
+    <meta property="og:description" content="1st Mini Album • Release: 2027.01.29. Pre-save now & explore the teaser.">
+    <meta property="og:image" content="watermarked_img_4103216956337384378.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ANDREW STAR — NEW ALBUM">
+    <meta name="twitter:description" content="1st Mini Album • Release: 2027.01.29. Coming soon.">
+    <meta name="twitter:image" content="watermarked_img_4103216956337384378.png">
+    <title>ANDREW STAR — NEW ALBUM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (refined serif), Inter (clean sans), Noto Sans KR (Korean typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@200;300;400;500;600&family=Noto+Sans+KR:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+                        kr: ['Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#05070c',
+                        platinum: '#e2e8f0',
+                        silver: '#94a3b8',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 40s linear infinite',
+                        'spin-reverse': 'spin-reverse 55s linear infinite',
+                        'pulse-glow': 'pulse-glow 6s ease-in-out infinite',
+                        'float': 'float 8s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'spin-reverse': {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+                            '50%': { opacity: '0.85', transform: 'scale(1.04)' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #05070c;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Subtle cosmic background nebula */
+        .cosmic-bg {
+            background: 
+                radial-gradient(circle at 50% 20%, rgba(56, 78, 120, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 80% 70%, rgba(30, 41, 69, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 15% 85%, rgba(45, 55, 85, 0.10) 0%, transparent 45%),
+                #05070c;
+        }
+
+        /* Metallic silver text gradient */
+        .text-metallic {
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 45%, #64748b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glassmorphism cards */
+        .glass-panel {
+            background: rgba(11, 16, 27, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Twinkling stars canvas */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Tracklist accordion smooth transition */
+        .track-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease;
+            opacity: 0;
+        }
+        .track-item.active .track-content {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        .track-inner {
+            overflow: hidden;
+        }
+
+        /* Dynamic accent glow variable */
+        .track-item {
+            --accent-glow: rgba(148, 163, 184, 0.25);
+            --accent-color: #cbd5e1;
+            transition: all 0.4s ease;
+        }
+        .track-item.active {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 28px -8px var(--accent-glow), inset 0 0 20px -10px var(--accent-glow);
+            background: rgba(15, 22, 36, 0.78);
+        }
+        .track-item.locked {
+            opacity: 0.78;
+            border-color: rgba(255, 255, 255, 0.06);
+        }
+        .track-item.locked:hover {
+            border-color: rgba(148, 163, 184, 0.22);
+        }
+
+        /* Reveal on scroll animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Eclipse ring sheen */
+        .eclipse-corona {
+            box-shadow: 
+                0 0 40px 8px rgba(186, 214, 255, 0.35),
+                0 0 90px 25px rgba(125, 165, 235, 0.15),
+                inset -12px -12px 35px rgba(203, 213, 225, 0.25);
+        }
+
+        /* Cinematic Ken Burns motion for track cover artwork */
+        @keyframes kenBurns {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.08) translate(-1.5%, -1.5%); }
+            100% { transform: scale(1) translate(0, 0); }
+        }
+        .animate-ken-burns {
+            animation: kenBurns 18s ease-in-out infinite;
+        }
+
+        /* 3D Rotating Lunar Crown resting on top of the Moon */
+        .crown-3d-stage {
+            perspective: 950px;
+            transform-style: preserve-3d;
+        }
+        .crown-3d-ring {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: crownSpin 18s linear infinite;
+        }
+        @keyframes crownSpin {
+            0% { transform: rotateX(14deg) rotateY(0deg); }
+            100% { transform: rotateX(14deg) rotateY(360deg); }
+        }
+        .crown-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: visible;
+        }
+
+        /* Tilted Galaxy Dust Ring matching Lunar Reign Cover */
+        .galaxy-ring {
+            transform: rotate(-18deg) rotateX(68deg);
+            box-shadow: 0 0 28px rgba(147, 197, 253, 0.35), inset 0 0 22px rgba(226, 232, 240, 0.25);
+            animation: galaxyPulse 7s ease-in-out infinite;
+        }
+        @keyframes galaxyPulse {
+            0%, 100% { opacity: 0.7; transform: rotate(-18deg) rotateX(68deg) scale(1); }
+            50% { opacity: 1; transform: rotate(-18deg) rotateX(68deg) scale(1.04); }
+        }
+    </style>
+</head>
+<body class="cosmic-bg font-sans antialiased selection:bg-slate-700 selection:text-white">
+
+    <!-- Background Twinkling Starfield -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Main Content Wrapper -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+
+        <!-- Minimal Top Navigation -->
+        <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-white/5 bg-obsidian/70 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+                <a href="#hero" class="flex items-center space-x-2.5 group">
+                    <!-- Minimal Lunar Crown SVG Mark -->
+                    <svg class="w-6 h-6 text-slate-300 group-hover:text-white transition-colors" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <circle cx="16" cy="18" r="9" />
+                        <path d="M9 12 L11 6 L16 10 L21 6 L23 12" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="16" cy="18" r="4" stroke-dasharray="2 2" opacity="0.6"/>
+                    </svg>
+                    <span class="font-serif tracking-[0.22em] text-sm sm:text-base text-slate-200 group-hover:text-white transition-colors">ANDREW STAR</span>
+                </a>
+                <nav class="hidden sm:flex items-center space-x-8 text-[11px] tracking-[0.25em] uppercase text-slate-400">
+                    <a href="#hero" class="hover:text-white transition-colors">Home</a>
+                    <a href="#tracklist" class="hover:text-white transition-colors">Tracklist</a>
+                    <a href="#schedule" class="hover:text-white transition-colors">Schedule</a>
+                    <a href="#game" class="hover:text-blue-300 transition-colors">Mini-Game</a>
+                </nav>
+                <button onclick="openPreSaveModal()" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.22em] uppercase text-slate-200 transition-all">
+                    Pre-Save
+                </button>
+            </div>
+        </header>
+
+        <!-- 1) HERO SECTION -->
+        <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-4 sm:px-8 pt-24 pb-16 overflow-hidden">
+            <!-- Official Lunar Reign Eclipse & Crown Centerpiece -->
+            <div class="relative w-72 h-72 sm:w-[370px] sm:h-[370px] flex items-center justify-center mb-10 animate-float">
+                <!-- Ambient outer glow matching cover -->
+                <div class="absolute inset-0 rounded-full bg-blue-300/20 blur-3xl animate-pulse-glow"></div>
+
+                <!-- Outer Orbital Ring 1 -->
+                <div class="absolute w-[112%] h-[112%] rounded-full border border-slate-300/25 animate-spin-slow pointer-events-none">
+                    <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-slate-100/90 shadow-[0_0_12px_#e2e8f0]"></div>
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full border border-slate-200/80 bg-obsidian"></div>
+                </div>
+
+                <!-- Outer Orbital Ring 2 (tilted dashed) -->
+                <div class="absolute w-[100%] h-[100%] rounded-full border border-slate-300/15 animate-spin-reverse pointer-events-none" style="border-style: dashed;">
+                    <div class="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-blue-100/70 shadow-[0_0_10px_#bfdbfe]"></div>
+                </div>
+
+                <!-- Tilted Galaxy Dust Ring matching Lunar Reign Cover -->
+                <div class="absolute w-[124%] h-[124%] rounded-full border-[3px] border-blue-200/35 galaxy-ring pointer-events-none"></div>
+
+                <!-- Official Lunar Reign PNG (Moon + Crown, transparent background) -->
+                <div class="relative w-[88%] h-[88%] flex items-center justify-center z-10">
+                    <img id="hero-cover-img"
+                         src="watermarked_img_4103216956337384378.png"
+                         alt="Andrew Star - Lunar Reign Official Moon & Crown"
+                         class="w-full h-full object-contain drop-shadow-[0_0_35px_rgba(147,197,253,0.45)] animate-pulse-glow transition-opacity duration-700"
+                         onerror="this.classList.add('hidden'); document.getElementById('hero-fallback-moon').classList.remove('hidden');" />
+                    <!-- Subtle fallback texture only if local file isn't loaded yet -->
+                    <div id="hero-fallback-moon" class="hidden w-52 h-52 sm:w-64 sm:h-64 rounded-full opacity-40 bg-[radial-gradient(circle_at_35%_30%,rgba(203,213,225,0.5),transparent_40%),radial-gradient(circle_at_70%_65%,rgba(148,163,184,0.35),transparent_35%),radial-gradient(circle_at_50%_50%,transparent_45%,rgba(15,23,42,0.92)_100%)] border border-slate-200/30 eclipse-corona"></div>
+                </div>
+            </div>
+
+            <!-- Hero Typography -->
+            <div class="text-center max-w-3xl mx-auto z-20">
+                <p class="text-[11px] sm:text-xs tracking-[0.38em] uppercase text-slate-400 mb-3">
+                    THE 1ST MINI ALBUM &bull; <span class="text-slate-200">LUNAR REIGN</span> [<span class="font-kr text-slate-200 tracking-[0.2em]">달의 지배</span>]
+                </p>
+
+                <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-medium tracking-[0.22em] text-metallic mb-4 drop-shadow-sm">
+                    ANDREW STAR
+                </h1>
+
+                <div class="flex items-center justify-center space-x-3 text-slate-400 mb-6">
+                    <span class="h-px w-8 sm:w-14 bg-gradient-to-r from-transparent to-slate-500"></span>
+                    <span class="text-xs sm:text-sm tracking-[0.32em] uppercase text-slate-200 font-light">앤드류 스타 &bull; Coming Soon</span>
+                    <span class="h-px w-8 sm:w-14 bg-gradient-to-l from-transparent to-slate-500"></span>
+                </div>
+
+                <!-- Moon Phase Mini Icons Row -->
+                <div class="flex items-center justify-center space-x-3 sm:space-x-4 text-slate-400 mb-8 opacity-80">
+                    <span class="text-[10px]">&#9680;</span>
+                    <span class="text-xs">&#9789;</span>
+                    <span class="w-3 h-3 rounded-full bg-slate-100 shadow-[0_0_10px_#e2e8f0]"></span>
+                    <span class="text-xs">&#9790;</span>
+                    <span class="text-[10px]">&#9681;</span>
+                </div>
+
+                <p id="main-countdown-label" class="text-xs sm:text-sm tracking-[0.28em] uppercase text-slate-400 mb-10 font-light">
+                    Album Release &bull; 2027.01.29
+                </p>
+
+                <!-- Live Countdown Timer -->
+                <div id="countdown" class="grid grid-cols-4 gap-3 sm:gap-6 max-w-md mx-auto mb-10">
+                    <div class="glass-panel rounded-xl py-3 px-2 sm:py-4 sm:px-3">
+                        <div id="cd-days" class="font-serif text-2xl sm:text-3xl text-white tracking-wider">00</div>
+                        <div class="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-slate-400 mt-1">Days</div>
+                    </div>
+                    <div class="glass-panel rounded-xl py-3 px-2 sm:py-4 sm:px-3">
+                        <div id="cd-hours" class="font-serif text-2xl sm:text-3xl text-white tracking-wider">00</div>
+                        <div class="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-slate-400 mt-1">Hours</div>
+                    </div>
+                    <div class="glass-panel rounded-xl py-3 px-2 sm:py-4 sm:px-3">
+                        <div id="cd-minutes" class="font-serif text-2xl sm:text-3xl text-white tracking-wider">00</div>
+                        <div class="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-slate-400 mt-1">Mins</div>
+                    </div>
+                    <div class="glass-panel rounded-xl py-3 px-2 sm:py-4 sm:px-3">
+                        <div id="cd-seconds" class="font-serif text-2xl sm:text-3xl text-white tracking-wider">00</div>
+                        <div class="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-slate-400 mt-1">Secs</div>
+                    </div>
+                </div>
+
+                <!-- Primary CTA -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="openPreSaveModal()" class="w-full sm:w-auto px-10 py-3.5 rounded-full bg-gradient-to-r from-slate-200 via-white to-slate-300 text-obsidian font-medium text-xs tracking-[0.28em] uppercase shadow-[0_0_25px_rgba(226,232,240,0.28)] hover:shadow-[0_0_35px_rgba(226,232,240,0.5)] hover:scale-[1.02] transition-all duration-300">
+                        Pre-Save Album
+                    </button>
+                    <a href="#tracklist" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-slate-600/60 text-slate-300 text-xs tracking-[0.25em] uppercase hover:border-slate-300 hover:text-white transition-all duration-300">
+                        Explore Tracklist
+                    </a>
+                </div>
+            </div>
+
+            <!-- Subtle scroll indicator -->
+            <div class="mt-14 animate-bounce text-slate-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 2) INTERACTIVE TRACKLIST SECTION -->
+        <section id="tracklist" class="py-24 px-4 sm:px-8 max-w-4xl mx-auto w-full">
+            <div class="text-center mb-14 reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-slate-400 mb-2">1st Mini Album &bull; <span class="font-kr">달의 지배</span></p>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-4">TRACKLIST</h2>
+                <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
+                    10 tracks revealed randomly from Jan 01 to Jan 29, 2027 &bull; Bogotá UTC-5.
+                </p>
+            </div>
+
+            <!-- Tracklist Container populated by JS -->
+            <div id="tracks-container" class="space-y-3.5 reveal"></div>
+        </section>
+
+        <!-- 3) RELEASE SCHEDULE / MOON PHASE TIMELINE -->
+        <section id="schedule" class="py-24 px-4 sm:px-8 max-w-5xl mx-auto w-full">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-slate-400 mb-2">Lunar Cycle &bull; January 2027</p>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-4">RELEASE SCHEDULE</h2>
+                <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
+                    A new random lunar reveal every 3 days, culminating on January 29, 2027.
+                </p>
+            </div>
+
+            <!-- Vertical Timeline -->
+            <div class="relative max-w-2xl mx-auto reveal">
+                <!-- Center line -->
+                <div class="absolute left-5 sm:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-slate-600/60 to-transparent sm:-translate-x-1/2"></div>
+
+                <!-- Timeline Items populated dynamically by JS -->
+                <div id="schedule-timeline" class="space-y-8"></div>
+            </div>
+        </section>
+
+        <!-- 3.5) COSMIC MINI-GAME: LUNAR CATCH -->
+        <section id="game" class="py-24 px-4 sm:px-8 max-w-3xl mx-auto w-full">
+            <div class="text-center mb-10 reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-blue-300 mb-2">Interactive Experience &bull; <span class="font-kr">달의 지배</span></p>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-3">LUNAR CATCH</h2>
+                <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
+                    Mueve la Corona Lunar para atrapar las estrellas y evitar los eclipses oscuros.
+                </p>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 border border-white/15 shadow-[0_0_50px_rgba(59,130,246,0.12)] reveal">
+                <!-- Game HUD -->
+                <div class="flex items-center justify-between text-[11px] sm:text-xs tracking-[0.2em] uppercase mb-4 px-2">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-slate-400">Score: <strong id="game-score" class="text-white font-serif text-sm ml-1">0</strong></span>
+                        <span class="text-slate-400">Best: <strong id="game-best" class="text-blue-300 font-serif text-sm ml-1">0</strong></span>
+                    </div>
+                    <div id="game-lives" class="flex items-center space-x-1 text-rose-400 text-sm" aria-label="Lives">
+                        <span>&#9829;</span><span>&#9829;</span><span>&#9829;</span>
+                    </div>
+                </div>
+
+                <!-- Responsive Game Canvas -->
+                <div class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-white/10 bg-[#03050a]">
+                    <canvas id="lunar-game-canvas" class="w-full h-full block touch-none cursor-crosshair"></canvas>
+
+                    <!-- Start / Game Over Overlay -->
+                    <div id="game-overlay" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+                        <p id="game-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-blue-300 mb-2">Andrew Star Arcade &bull; Juego 01</p>
+                        <h3 id="game-overlay-title" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] text-white mb-2">LUNAR CATCH</h3>
+                        <div id="game-overlay-msg" class="text-xs text-slate-300 font-light max-w-xs mb-5 leading-relaxed space-y-1.5 bg-white/[0.04] border border-white/10 rounded-xl p-3 text-left">
+                            <p><strong class="text-white">Objetivo:</strong> Atrapa <span class="text-blue-300">estrellas (+10)</span> y <span class="text-amber-300">gemas (+30)</span> con la Corona Lunar.</p>
+                            <p><strong class="text-rose-300">Evita:</strong> Los meteoros oscuros (te quitan 1 vida).</p>
+                            <p><strong class="text-slate-200">Controles:</strong> Mouse, deslizar dedo o flechas &larr; &rarr;.</p>
+                        </div>
+                        <button onclick="startLunarGame()" class="px-8 py-3 rounded-full bg-gradient-to-r from-blue-400 via-white to-slate-200 text-obsidian font-semibold text-xs tracking-[0.25em] uppercase shadow-[0_0_25px_rgba(147,197,253,0.4)] hover:scale-105 transition-all">
+                            Jugar Ahora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls Row Outside Canvas -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Controles: Mouse, Dedo o Flechas &larr; &rarr;</span>
+                    <button onclick="startLunarGame()" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.2em] uppercase text-slate-300 transition-colors">
+                        Reiniciar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.6) SECOND COSMIC MINI-GAME: ECLIPSE RUNNER (PRODUCED SPACE SHOOTER) -->
+        <section id="eclipse-game" class="pb-24 px-4 sm:px-8 max-w-3xl mx-auto w-full">
+            <div class="text-center mb-10 reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-purple-300 mb-2">Advanced Arcade &bull; Juego 02</p>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-3">ECLIPSE RUNNER</h2>
+                <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
+                    Pilota la nave de la Corona Lunar, destruye fragmentos de eclipse y sobrevive a las oleadas.
+                </p>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 border border-purple-400/20 shadow-[0_0_50px_rgba(168,85,247,0.14)] reveal">
+                <!-- Game 2 HUD -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs tracking-[0.2em] uppercase mb-4 px-2">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-slate-400">Score: <strong id="er-score" class="text-white font-serif text-sm ml-1">0</strong></span>
+                        <span class="text-slate-400">Best: <strong id="er-best" class="text-purple-300 font-serif text-sm ml-1">0</strong></span>
+                        <span class="text-slate-400">Wave: <strong id="er-wave" class="text-amber-300 font-serif text-sm ml-1">1</strong></span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-[10px] text-slate-400">Shield</span>
+                        <div class="w-24 h-2 bg-white/10 rounded-full overflow-hidden">
+                            <div id="er-shield-bar" class="h-full w-full bg-gradient-to-r from-purple-400 to-blue-300 transition-all duration-150"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsive Game 2 Canvas -->
+                <div class="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-white/10 bg-[#04030b]">
+                    <canvas id="eclipse-runner-canvas" class="w-full h-full block touch-none cursor-crosshair"></canvas>
+
+                    <!-- Start / Instructions / Game Over Overlay -->
+                    <div id="er-overlay" class="absolute inset-0 bg-obsidian/85 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center">
+                        <p id="er-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-purple-300 mb-1.5">Andrew Star Arcade &bull; Juego 02</p>
+                        <h3 id="er-overlay-title" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] text-white mb-2">ECLIPSE RUNNER</h3>
+                        <div id="er-overlay-msg" class="text-xs text-slate-300 font-light max-w-sm mb-5 leading-relaxed space-y-1.5 bg-white/[0.04] border border-purple-300/20 rounded-xl p-3.5 text-left">
+                            <p><strong class="text-white">Objetivo:</strong> Destruye los meteoros y naves oscuras antes de que bajen tu escudo.</p>
+                            <p><strong class="text-amber-300">Power-ups:</strong> Recoge cápsulas <span class="text-emerald-300">verdes (+escudo)</span> y <span class="text-cyan-300">azules (disparo doble)</span>.</p>
+                            <p><strong class="text-slate-200">Controles:</strong> Mouse, deslizar dedo o flechas &larr; &rarr; (el láser dispara automático).</p>
+                        </div>
+                        <button onclick="startEclipseRunner()" class="px-8 py-3 rounded-full bg-gradient-to-r from-purple-400 via-white to-blue-300 text-obsidian font-semibold text-xs tracking-[0.25em] uppercase shadow-[0_0_25px_rgba(192,132,252,0.45)] hover:scale-105 transition-all">
+                            Iniciar Misión
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls Row Outside Canvas -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Controles: Mouse, Dedo o Flechas &larr; &rarr; &bull; Auto-Fire</span>
+                    <button onclick="startEclipseRunner()" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.2em] uppercase text-slate-300 transition-colors">
+                        Reiniciar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.7) THIRD COSMIC MINI-GAME: LUNAR CRUSH (MATCH-3 WITH LEVELS) -->
+        <section id="lunar-crush" class="pb-24 px-4 sm:px-8 max-w-2xl mx-auto w-full">
+            <div class="text-center mb-10 reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-amber-300 mb-2">Puzzle Arcade &bull; Juego 03</p>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-3">LUNAR CRUSH</h2>
+                <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
+                    Combina 3 o más símbolos del universo de <span class="font-kr text-slate-200">달의 지배</span> y supera los 5 niveles.
+                </p>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 border border-amber-300/20 shadow-[0_0_50px_rgba(251,191,36,0.12)] reveal">
+                <!-- HUD -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs tracking-[0.18em] uppercase mb-4 px-2">
+                    <div class="flex items-center space-x-3 sm:space-x-4">
+                        <span class="text-slate-400">Nivel: <strong id="lc-level" class="text-amber-300 font-serif text-sm ml-1">1</strong>/10</span>
+                        <span class="text-slate-400">Pts: <strong id="lc-score" class="text-white font-serif text-sm ml-1">0</strong>/<span id="lc-target">120</span></span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-slate-400">Movs: <strong id="lc-moves" class="text-blue-300 font-serif text-sm ml-1">15</strong></span>
+                    </div>
+                </div>
+
+                <!-- Board Container -->
+                <div class="relative w-full max-w-[360px] mx-auto aspect-square rounded-2xl overflow-hidden border border-white/10 bg-[#05070e] p-2">
+                    <div id="lc-board" class="grid grid-cols-6 gap-1.5 w-full h-full"></div>
+
+                    <!-- Start / Level Complete / Game Over Overlay -->
+                    <div id="lc-overlay" class="absolute inset-0 bg-obsidian/90 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-10">
+                        <p id="lc-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-amber-300 mb-1.5">Andrew Star Puzzle &bull; Juego 03</p>
+                        <h3 id="lc-overlay-title" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] text-white mb-2">LUNAR CRUSH</h3>
+                        <div id="lc-overlay-msg" class="text-xs text-slate-300 font-light max-w-xs mb-5 leading-relaxed space-y-1.5 bg-white/[0.04] border border-amber-300/20 rounded-xl p-3 text-left">
+                            <p><strong class="text-white">Objetivo:</strong> Supera los <strong class="text-amber-300">10 niveles</strong> y descubre una pista de cada canción al ganar.</p>
+                            <p><strong class="text-amber-300">Bomba Cósmica (💣):</strong> Combina <strong>4 o más</strong> figuras para crear una bomba. Tócala para explotar 3×3.</p>
+                            <p><strong class="text-slate-200">Progresión:</strong> Cada nivel desbloquea nuevas figuras del universo Lunar Reign.</p>
+                        </div>
+                        <button id="lc-overlay-btn" onclick="startLunarCrush(1)" class="px-8 py-3 rounded-full bg-gradient-to-r from-amber-300 via-white to-blue-200 text-obsidian font-semibold text-xs tracking-[0.25em] uppercase shadow-[0_0_25px_rgba(251,191,36,0.35)] hover:scale-105 transition-all">
+                            Comenzar Nivel 1
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bottom Controls -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Toca 2 gemas adyacentes para combinar</span>
+                    <button onclick="startLunarCrush(lcLevel)" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.2em] uppercase text-slate-300 transition-colors">
+                        Reiniciar Nivel
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4) MINIMAL FOOTER -->
+        <footer class="mt-auto border-t border-white/10 py-12 px-4 sm:px-8 text-center">
+            <div class="max-w-4xl mx-auto flex flex-col items-center space-y-5">
+                <!-- Bluemoon Records Wordmark -->
+                <div class="flex items-center space-x-2 text-slate-300">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+                    </svg>
+                    <span class="font-serif tracking-[0.22em] text-xs uppercase">Bluemoon Records</span>
+                </div>
+                <!-- Admin Controls (Hidden in public view; shown via subtle footer lock icon or Ctrl+Shift+A or ?admin=true) -->
+                <div id="admin-controls-bar" class="hidden flex-wrap items-center justify-center gap-3 mt-2">
+                    <button id="admin-toggle-btn" onclick="toggleAdminPreview()" class="px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/10 text-[10px] tracking-[0.22em] uppercase text-slate-500 hover:text-slate-200 transition-all duration-300">
+                        Admin Preview: Live Mode
+                    </button>
+                    <label class="cursor-pointer px-4 py-1.5 rounded-full border border-blue-400/25 bg-blue-500/10 hover:bg-blue-500/20 text-[10px] tracking-[0.22em] uppercase text-blue-200 transition-all duration-300">
+                        <span>Cargar Portada Oficial</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleHeroCoverUpload(event)">
+                    </label>
+                    <button onclick="saveAdminChanges()" class="px-4 py-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/25 text-[10px] tracking-[0.22em] uppercase text-emerald-200 transition-all duration-300">
+                        Guardar Cambios
+                    </button>
+                    <button onclick="toggleAdminBarVisibility(false)" class="px-3 py-1.5 rounded-full border border-rose-400/20 bg-rose-500/10 hover:bg-rose-500/20 text-[10px] tracking-[0.18em] uppercase text-rose-200 transition-all duration-300">
+                        Ocultar Admin
+                    </button>
+                </div>
+                <p id="admin-save-status" class="hidden text-[10px] tracking-[0.18em] uppercase text-emerald-300 mt-1"></p>
+
+                <!-- Subtle Admin Access Trigger for Owner -->
+                <button id="admin-secret-trigger" onclick="toggleAdminBarVisibility(true)" title="Acceso Administrador" class="text-[9px] tracking-[0.25em] uppercase text-slate-700 hover:text-slate-400 transition-colors mt-1">
+                    Admin
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- PRE-SAVE MODAL -->
+    <div id="presave-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md transition-opacity duration-300">
+        <div class="glass-panel rounded-2xl max-w-md w-full p-7 sm:p-8 relative border border-slate-400/25 shadow-[0_0_50px_rgba(148,163,184,0.12)]">
+            <button onclick="closePreSaveModal()" aria-label="Close modal" class="absolute top-5 right-5 text-slate-400 hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="text-center mb-6">
+                <p class="text-[10px] tracking-[0.3em] uppercase text-slate-400 mb-1">Bluemoon Records &bull; via Symphonic</p>
+                <h3 class="font-serif text-2xl tracking-[0.18em] text-white">PRE-SAVE</h3>
+                <p class="text-xs text-slate-400 mt-2 font-light">
+                    Choose your streaming platform to save <span class="text-slate-200 font-kr">달의 지배 [Lunar Reign]</span> automatically via Symphonic Distribution.
+                </p>
+            </div>
+
+            <div id="presave-options" class="space-y-3">
+                <button onclick="confirmPreSave('Spotify')" class="w-full py-3 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 hover:border-slate-300/40 text-sm tracking-[0.15em] uppercase text-slate-200 transition-all flex items-center justify-between">
+                    <span>Spotify</span>
+                    <span class="text-xs text-slate-400">&rarr;</span>
+                </button>
+                <button onclick="confirmPreSave('Apple Music')" class="w-full py-3 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 hover:border-slate-300/40 text-sm tracking-[0.15em] uppercase text-slate-200 transition-all flex items-center justify-between">
+                    <span>Apple Music</span>
+                    <span class="text-xs text-slate-400">&rarr;</span>
+                </button>
+                <button onclick="confirmPreSave('Melon / Genie')" class="w-full py-3 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 hover:border-slate-300/40 text-sm tracking-[0.15em] uppercase text-slate-200 transition-all flex items-center justify-between">
+                    <span>Melon / Genie</span>
+                    <span class="text-xs text-slate-400">&rarr;</span>
+                </button>
+            </div>
+
+            <!-- Confirmation State (hidden initially) -->
+            <div id="presave-success" class="hidden text-center py-4">
+                <div class="w-12 h-12 rounded-full border border-slate-300/50 bg-slate-200/10 flex items-center justify-center mx-auto mb-4 text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h4 class="font-serif text-lg tracking-[0.15em] text-white mb-2">SAVED TO YOUR ORBIT</h4>
+                <p id="presave-platform-msg" class="text-xs text-slate-300 font-light leading-relaxed mb-6"></p>
+                <button onclick="closePreSaveModal()" class="px-8 py-2.5 rounded-full bg-white text-obsidian text-xs tracking-[0.22em] uppercase font-medium hover:bg-slate-200 transition-colors">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEDICATED TRACK DETAIL VIEW (SPA Page per Track) -->
+    <div id="track-detail-view" class="fixed inset-0 z-40 hidden overflow-y-auto bg-obsidian">
+        <!-- Fullscreen Animated Universe Background for this Track -->
+        <canvas id="td-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none opacity-95"></canvas>
+        <div id="td-bg-nebula" class="fixed inset-0 pointer-events-none transition-all duration-700 animate-pulse-glow"></div>
+
+        <div class="relative z-10 min-h-screen flex flex-col px-4 sm:px-8 py-20 max-w-5xl mx-auto">
+            <!-- Top Bar inside Track Page -->
+            <div class="flex items-center justify-between mb-10 border-b border-white/10 pb-4">
+                <button onclick="closeTrackPage()" class="flex items-center space-x-2 text-xs tracking-[0.22em] uppercase text-slate-300 hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    <span>Back to Tracklist</span>
+                </button>
+                <span id="td-track-badge" class="text-[10px] tracking-[0.25em] uppercase px-3 py-1 rounded-full border border-white/15 bg-white/5 text-slate-300"></span>
+            </div>
+
+            <!-- Main Track Showcase -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center flex-1">
+                <!-- Left: Dynamic Animated Cover Artwork for Track -->
+                <div class="relative flex items-center justify-center">
+                    <div id="td-art-glow" class="w-72 h-72 sm:w-80 sm:h-80 rounded-full blur-3xl opacity-40 absolute animate-pulse-glow"></div>
+                    <div id="td-art-frame" class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-3xl glass-panel border border-white/20 flex flex-col items-center justify-center p-6 text-center shadow-2xl overflow-hidden">
+                        <!-- Custom uploaded cover image with Ken Burns motion -->
+                        <img id="td-cover-img" src="" alt="Track Cover" class="hidden absolute inset-0 w-full h-full object-cover animate-ken-burns opacity-90" />
+                        <!-- Dedicated Animated Universe Canvas (Constellations & Nebula) -->
+                        <canvas id="td-universe-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                        <!-- Dark vignette overlay for text legibility -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-obsidian/40 pointer-events-none"></div>
+                        <!-- Animated Nebula Background -->
+                        <div class="absolute inset-0 opacity-30 animate-pulse-glow" id="td-art-bg"></div>
+                        <!-- Rotating Orbital Ring 1 -->
+                        <div id="td-orbit-1" class="absolute w-[88%] h-[88%] rounded-full border border-white/15 animate-spin-slow pointer-events-none">
+                            <div class="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_12px_#fff]"></div>
+                        </div>
+                        <!-- Rotating Orbital Ring 2 -->
+                        <div id="td-orbit-2" class="absolute w-[70%] h-[70%] rounded-full border border-dashed border-white/20 animate-spin-reverse pointer-events-none"></div>
+
+                        <!-- Central Animated SVG Emblem -->
+                        <svg class="w-24 h-24 sm:w-28 sm:h-28 mb-4 relative z-10 opacity-95 animate-float" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" id="td-art-svg">
+                            <circle cx="50" cy="50" r="34" stroke-dasharray="3 3" opacity="0.6"/>
+                            <circle cx="50" cy="50" r="22" opacity="0.9"/>
+                            <path d="M50 8 L54 20 L50 17 L46 20 Z" fill="currentColor"/>
+                            <path d="M50 92 L54 80 L50 83 L46 80 Z" fill="currentColor"/>
+                        </svg>
+                        <p id="td-art-num" class="font-serif text-3xl sm:text-4xl tracking-[0.25em] text-white relative z-10 drop-shadow-lg"></p>
+                        <p id="td-art-phase" class="text-[10px] tracking-[0.3em] uppercase text-slate-200 mt-2 relative z-10 drop-shadow"></p>
+                    </div>
+                </div>
+
+                <!-- Right: Track Metadata, 40s Preview Player & Admin Studio -->
+                <div class="flex flex-col space-y-6">
+                    <div>
+                        <p id="td-display-date" class="text-[11px] tracking-[0.3em] uppercase text-slate-400 mb-2"></p>
+                        <p id="td-title-kr" class="font-kr text-xl sm:text-2xl text-slate-200 tracking-[0.12em] mb-1"></p>
+                        <h2 id="td-title-en" class="font-serif text-3xl sm:text-4xl tracking-[0.16em] text-metallic"></h2>
+                    </div>
+
+                    <div id="td-tagline-border" class="pl-4 border-l-2 border-slate-500">
+                        <p id="td-tagline-kr" class="font-kr text-sm text-slate-200"></p>
+                        <p id="td-tagline-en" class="text-xs text-slate-400 italic mt-1"></p>
+                    </div>
+
+                    <!-- Album Concept Story Card -->
+                    <div class="glass-panel rounded-2xl p-4 border border-white/10 flex items-start space-x-3.5">
+                        <div id="td-concept-dot" class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 animate-pulse"></div>
+                        <div>
+                            <p class="text-[10px] tracking-[0.25em] uppercase text-slate-400 mb-1">달의 지배 [Lunar Reign] &bull; Visual Universe</p>
+                            <p class="text-xs text-slate-300 font-light leading-relaxed">
+                                Cada pista representa una fase distinta del eclipse lunar de Andrew Star. Explora las constelaciones en movimiento de este capítulo mientras escuchas el adelanto oficial.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 40-Second Audio Preview Player -->
+                    <div class="glass-panel rounded-2xl p-5 border border-white/10 space-y-4">
+                        <div class="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-slate-400">
+                            <span>40s Official Preview</span>
+                            <span id="td-preview-range" class="font-mono text-slate-300">00:00 — 00:40</span>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <button onclick="togglePreviewPlay()" aria-label="Play or pause preview" class="w-11 h-11 rounded-full bg-white text-obsidian flex items-center justify-center shrink-0 hover:bg-slate-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                                <svg id="td-play-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                            <div class="flex-1 space-y-1.5">
+                                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div id="td-progress-bar" class="h-full w-0 bg-slate-200 transition-all duration-100"></div>
+                                </div>
+                                <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                                    <span id="td-current-time">00:00</span>
+                                    <span>00:40</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="td-audio-status" class="text-[11px] text-slate-400 font-light">Official 40-second preview coming soon.</p>
+                    </div>
+
+                    <!-- Admin Studio Uploader (Only visible when Admin Preview is enabled) -->
+                    <div id="td-admin-uploader" class="hidden glass-panel rounded-2xl p-5 border border-blue-400/25 bg-blue-950/20 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] tracking-[0.25em] uppercase text-blue-300 font-medium">Admin Studio</span>
+                            <span class="text-[10px] text-slate-400">Only visible to you</span>
+                        </div>
+                        <div class="grid grid-cols-1 gap-3">
+                            <label class="cursor-pointer flex items-center justify-center px-4 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.18em] uppercase text-slate-200 transition-colors">
+                                <span>Upload Audio (.mp3/.wav)</span>
+                                <input type="file" accept="audio/*" class="hidden" onchange="handleAdminAudioUpload(event)">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. TRACK DATA & RANDOM UNLOCK SCHEDULE (JAN 01 - JAN 22, 2027)
+           All 10 tracks unlock before the Jan 29, 2027 album release.
+        ========================================================= */
+        const tracksData = [
+            { num: '01', titleKr: '개기일식', titleEn: 'ECLIPSE MODE', taglineKr: '어둠이 삼켜버린 빛의 순간', taglineEn: 'The eclipse takes over the light', phase: 'Total Eclipse', color: '#93c5fd', glow: 'rgba(147, 197, 253, 0.35)', unlockDate: '2027-01-10T00:00:00-05:00', displayDate: '2027.01.10' },
+            { num: '02', titleKr: '달의 그림자', titleEn: 'SHADOW OF THE MOON', taglineKr: '달의 그림자 아래 춤을 춰', taglineEn: 'Dancing beneath the shadow of the moon', phase: 'Umbra', color: '#cbd5e1', glow: 'rgba(203, 213, 225, 0.3)', unlockDate: '2027-01-05T00:00:00-05:00', displayDate: '2027.01.05' },
+            { num: '03', titleKr: '', titleEn: 'NEON SHADOWS', taglineKr: '네온의 빛 속에 번지는 그림자', taglineEn: 'Neon shadows moving in the dark', phase: 'Cyber Lunar', color: '#c084fc', glow: 'rgba(192, 132, 252, 0.35)', unlockDate: '2027-01-01T00:00:00-05:00', displayDate: '2027.01.01' },
+            { num: '04', titleKr: '', titleEn: 'CROWN OF FIRE', taglineKr: '타올라 더 높이', taglineEn: 'Crown on fire, light it higher', phase: 'Solar Flare', color: '#fb923c', glow: 'rgba(251, 146, 60, 0.35)', unlockDate: '2027-01-14T00:00:00-05:00', displayDate: '2027.01.14' },
+            { num: '05', titleKr: '', titleEn: 'ELECTRIC VEINS', taglineKr: '심장 속으로 흐르는 전류', taglineEn: 'High voltage running through the dark', phase: 'Static Pulse', color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.35)', unlockDate: '2027-01-03T00:00:00-05:00', displayDate: '2027.01.03' },
+            { num: '06', titleKr: '', titleEn: 'WHISPERS IN THE STATIC', taglineKr: '정적 속에 번지는 네 목소리', taglineEn: 'Whispers in the static, calling out to me', phase: 'Void Signal', color: '#94a3b8', glow: 'rgba(148, 163, 184, 0.3)', unlockDate: '2027-01-16T00:00:00-05:00', displayDate: '2027.01.16' },
+            { num: '07', titleKr: '', titleEn: 'CROWN OF TEARS', taglineKr: '슬픔이 빚어낸 왕관을 쓰고', taglineEn: 'Wearing a crown forged of tears', phase: 'Crystal Rain', color: '#e2e8f0', glow: 'rgba(226, 232, 240, 0.35)', unlockDate: '2027-01-08T00:00:00-05:00', displayDate: '2027.01.08' },
+            { num: '08', titleKr: '', titleEn: 'AFTERGLOW', taglineKr: '여운이 남긴 찬란한 빛', taglineEn: 'Lingering light in the afterglow', phase: 'Amber Corona', color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.35)', unlockDate: '2027-01-12T00:00:00-05:00', displayDate: '2027.01.12' },
+            { num: '09', titleKr: '은하수의 불꽃', titleEn: 'SPARK OF THE GALAXY', taglineKr: '은하수를 수놓은 불꽃', taglineEn: 'Spark of the galaxy', phase: 'Nebula', color: '#a5b4fc', glow: 'rgba(165, 180, 252, 0.35)', unlockDate: '2027-01-19T00:00:00-05:00', displayDate: '2027.01.19' },
+            { num: '10', titleKr: '', titleEn: 'CRIMSON HEART', taglineKr: '붉게 타오르는 심장의 박동', taglineEn: 'Beating heart in crimson fire', phase: 'Blood Moon', color: '#f87171', glow: 'rgba(248, 113, 113, 0.35)', unlockDate: '2027-01-22T00:00:00-05:00', displayDate: '2027.01.22' }
+        ];
+
+        const tracksByDate = [...tracksData].sort((a, b) => new Date(a.unlockDate) - new Date(b.unlockDate));
+        let adminUnlockAll = false;
+
+        function isTrackUnlocked(track) {
+            if (adminUnlockAll) return true;
+            return new Date().getTime() >= new Date(track.unlockDate).getTime();
+        }
+
+        function formatRemainingTime(targetMs) {
+            const dist = Math.max(0, targetMs - new Date().getTime());
+            const d = Math.floor(dist / (1000 * 60 * 60 * 24));
+            const h = Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((dist % (1000 * 60)) / 1000);
+            return `${String(d).padStart(2, '0')}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+        }
+
+        function formatSec(sec) {
+            const s = Math.floor(sec);
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+        }
+
+        function renderTracks() {
+            const container = document.getElementById('tracks-container');
+            container.innerHTML = tracksData.map(track => {
+                const unlocked = isTrackUnlocked(track);
+                return `
+                    <div class="track-item glass-panel rounded-2xl border border-white/10 ${unlocked ? 'cursor-pointer' : 'locked'}"
+                         style="--accent-color: ${track.color}; --accent-glow: ${track.glow};"
+                         onclick="${unlocked ? `toggleTrack(this)` : ''}">
+                        <div class="px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-4">
+                            <div class="flex items-center space-x-4 sm:space-x-6 min-w-0">
+                                <span class="font-serif text-lg sm:text-xl tracking-widest text-slate-400 shrink-0">${track.num}</span>
+                                <div class="min-w-0">
+                                    ${unlocked ? `
+                                        <h3 class="font-serif text-sm sm:text-base tracking-[0.16em] text-white truncate">
+                                            ${track.titleKr ? `<span class="font-kr mr-2">${track.titleKr}</span>` : ''}${track.titleEn}
+                                        </h3>
+                                        <p class="text-[11px] text-slate-400 tracking-wide mt-0.5">${track.phase} &bull; ${track.displayDate}</p>
+                                    ` : `
+                                        <h3 class="font-serif text-sm sm:text-base tracking-[0.2em] text-slate-500 blur-[3px] select-none">TRACK REVEAL</h3>
+                                        <p class="text-[11px] text-slate-400 tracking-wide mt-0.5 font-mono">
+                                            Unlocks in <span class="track-countdown text-slate-200" data-unlock="${track.unlockDate}">${formatRemainingTime(new Date(track.unlockDate).getTime())}</span>
+                                        </p>
+                                    `}
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 shrink-0">
+                                ${unlocked ? `
+                                    <button onclick="event.stopPropagation(); openTrackPage('${track.num}')" class="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.2em] uppercase text-slate-200 transition-colors">
+                                        Open Page
+                                    </button>
+                                    <svg class="track-chevron w-4 h-4 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                ` : `
+                                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 11h14a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z"></path>
+                                    </svg>
+                                `}
+                            </div>
+                        </div>
+                        ${unlocked ? `
+                            <div class="track-content">
+                                <div class="track-inner px-5 sm:px-7 pb-5 pt-1 border-t border-white/5">
+                                    <p class="font-kr text-sm text-slate-200 mt-3">${track.taglineKr}</p>
+                                    <p class="text-xs text-slate-400 italic mt-0.5">${track.taglineEn}</p>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSchedule() {
+            const timeline = document.getElementById('schedule-timeline');
+            timeline.innerHTML = tracksByDate.map((track, idx) => {
+                const isLeft = idx % 2 === 0;
+                const unlocked = isTrackUnlocked(track);
+                const isFinal = idx === tracksByDate.length - 1;
+                const displayTitle = unlocked
+                    ? `${track.titleKr ? track.titleKr + ' / ' : ''}${track.titleEn}`
+                    : `TRACK ${track.num} • REVEALING SOON`;
+
+                return `
+                    <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between group">
+                        <div class="${isLeft ? 'pl-14 sm:pl-0 sm:w-[44%] sm:text-right' : 'hidden sm:block sm:w-[44%]'}">
+                            ${isLeft ? `
+                                <p class="text-[10px] tracking-[0.25em] uppercase text-slate-400">${track.displayDate}${isFinal ? ' • Final Reveal' : ''}</p>
+                                <h4 class="font-serif text-sm tracking-[0.14em] ${unlocked ? 'text-white' : 'text-slate-400'} mt-1">${displayTitle}</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">${track.phase}</p>
+                            ` : ''}
+                        </div>
+                        <div class="absolute left-5 sm:left-1/2 -translate-x-1/2 w-3 h-3 rounded-full border ${unlocked ? 'border-white bg-white shadow-[0_0_12px_rgba(255,255,255,0.65)]' : 'border-slate-500 bg-obsidian'} transition-all duration-300"></div>
+                        <div class="${!isLeft ? 'pl-14 sm:pl-0 sm:w-[44%] sm:text-left' : 'hidden sm:block sm:w-[44%]'}">
+                            ${!isLeft ? `
+                                <p class="text-[10px] tracking-[0.25em] uppercase text-slate-400">${track.displayDate}${isFinal ? ' • Final Reveal' : ''}</p>
+                                <h4 class="font-serif text-sm tracking-[0.14em] ${unlocked ? 'text-white' : 'text-slate-400'} mt-1">${displayTitle}</h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">${track.phase}</p>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleTrack(el) {
+            if (!el) return;
+            const isActive = el.classList.contains('active');
+            document.querySelectorAll('.track-item.active').forEach(item => {
+                item.classList.remove('active');
+                const ch = item.querySelector('.track-chevron');
+                if (ch) ch.classList.remove('rotate-180');
+            });
+            if (!isActive) {
+                el.classList.add('active');
+                const ch = el.querySelector('.track-chevron');
+                if (ch) ch.classList.add('rotate-180');
+            }
+        }
+
+        function toggleAdminBarVisibility(show) {
+            const adminBar = document.getElementById('admin-controls-bar');
+            const trigger = document.getElementById('admin-secret-trigger');
+            if (!adminBar) return;
+            if (show) {
+                adminBar.classList.remove('hidden');
+                adminBar.classList.add('flex');
+                if (trigger) trigger.classList.add('hidden');
+            } else {
+                adminBar.classList.add('hidden');
+                adminBar.classList.remove('flex');
+                if (trigger) trigger.classList.remove('hidden');
+                if (adminUnlockAll) toggleAdminPreview();
+            }
+        }
+
+        function toggleAdminPreview() {
+            adminUnlockAll = !adminUnlockAll;
+            const btn = document.getElementById('admin-toggle-btn');
+            const adminUploader = document.getElementById('td-admin-uploader');
+            if (adminUnlockAll) {
+                btn.textContent = 'Admin Preview: All Unlocked';
+                btn.classList.add('text-blue-200', 'border-blue-300/40', 'bg-blue-400/10');
+                if (adminUploader) adminUploader.classList.remove('hidden');
+            } else {
+                btn.textContent = 'Admin Preview: Live Mode';
+                btn.classList.remove('text-blue-200', 'border-blue-300/40', 'bg-blue-400/10');
+                if (adminUploader) adminUploader.classList.add('hidden');
+            }
+            renderTracks();
+            renderSchedule();
+        }
+
+        function handleHeroCoverUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const rawUrl = e.target.result;
+                const tempImg = new Image();
+                tempImg.onload = function() {
+                    // Auto-resize & compress so it always fits inside localStorage (~5 MB limit)
+                    const maxDim = 900;
+                    let w = tempImg.width;
+                    let h = tempImg.height;
+                    if (w > maxDim || h > maxDim) {
+                        const scale = maxDim / Math.max(w, h);
+                        w = Math.round(w * scale);
+                        h = Math.round(h * scale);
+                    }
+                    const c = document.createElement('canvas');
+                    c.width = w;
+                    c.height = h;
+                    const cx = c.getContext('2d');
+                    cx.drawImage(tempImg, 0, 0, w, h);
+
+                    // Use WebP (supports transparency & much smaller size) with PNG/JPEG fallback
+                    let optimizedUrl = c.toDataURL('image/webp', 0.85);
+                    if (optimizedUrl.length > 3500000) {
+                        optimizedUrl = c.toDataURL('image/jpeg', 0.82);
+                    }
+
+                    window._pendingHeroCover = optimizedUrl;
+                    const img = document.getElementById('hero-cover-img');
+                    const fallback = document.getElementById('hero-fallback-moon');
+                    if (img) {
+                        img.src = optimizedUrl;
+                        img.classList.remove('hidden');
+                    }
+                    if (fallback) fallback.classList.add('hidden');
+                    saveAdminChanges();
+                };
+                tempImg.src = rawUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveAdminChanges() {
+            const status = document.getElementById('admin-save-status');
+            const img = document.getElementById('hero-cover-img');
+            const dataToSave = window._pendingHeroCover || (img && img.src && img.src.startsWith('data:image') ? img.src : null);
+
+            if (status) status.classList.remove('hidden');
+
+            if (!dataToSave) {
+                if (status) {
+                    status.textContent = 'Primero selecciona una imagen en "Cargar Portada Oficial".';
+                    status.className = 'text-[10px] tracking-[0.18em] uppercase text-amber-300 mt-1';
+                }
+                return;
+            }
+
+            try {
+                localStorage.setItem('lunar_reign_hero_cover', dataToSave);
+                if (status) {
+                    status.textContent = '✓ Portada guardada correctamente en este navegador.';
+                    status.className = 'text-[10px] tracking-[0.18em] uppercase text-emerald-300 mt-1';
+                }
+            } catch (err) {
+                if (status) {
+                    status.textContent = 'La imagen es muy pesada para guardarse localmente. Usa una versión más liviana (< 3 MB).';
+                    status.className = 'text-[10px] tracking-[0.18em] uppercase text-rose-300 mt-1';
+                }
+            }
+        }
+
+        function loadSavedHeroCover() {
+            try {
+                const savedCover = localStorage.getItem('lunar_reign_hero_cover');
+                if (savedCover) {
+                    const img = document.getElementById('hero-cover-img');
+                    const fallback = document.getElementById('hero-fallback-moon');
+                    if (img) {
+                        img.src = savedCover;
+                        img.classList.remove('hidden');
+                    }
+                    if (fallback) fallback.classList.add('hidden');
+                }
+            } catch (err) {
+                console.warn('Error leyendo portada guardada.', err);
+            }
+        }
+
+        /* =========================================================
+           1.5 DEDICATED TRACK PAGES & AI 40s PREVIEW ANALYZER
+        ========================================================= */
+        const trackPreviews = {}; // Stores { audioUrl, startTime, duration: 40 } in memory per track
+        const trackCovers = {};   // Stores uploaded cover image objectURL per track
+        let currentOpenTrackNum = null;
+        let previewAudio = new Audio();
+        let previewTimer = null;
+        let universeAnimId = null;
+        let bgUniverseAnimId = null;
+
+        function startFullBgUniverse(accentColor, glowColor) {
+            const bgCanvas = document.getElementById('td-bg-canvas');
+            const bgNebula = document.getElementById('td-bg-nebula');
+            if (bgNebula) {
+                bgNebula.style.background = `
+                    radial-gradient(circle at 20% 25%, ${glowColor} 0%, transparent 55%),
+                    radial-gradient(circle at 80% 75%, ${glowColor} 0%, transparent 52%),
+                    radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.45) 0%, #05070c 85%)
+                `;
+            }
+            if (!bgCanvas) return;
+            const bCtx = bgCanvas.getContext('2d');
+            if (bgUniverseAnimId) cancelAnimationFrame(bgUniverseAnimId);
+
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+
+            // Twinkling background stars (like the main page)
+            const bgStars = [];
+            const starCount = Math.min(160, Math.floor((bgCanvas.width * bgCanvas.height) / 10000));
+            for (let i = 0; i < starCount; i++) {
+                bgStars.push({
+                    x: Math.random() * bgCanvas.width,
+                    y: Math.random() * bgCanvas.height,
+                    r: Math.random() * 1.4 + 0.3,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.01 + 0.003,
+                    dir: Math.random() > 0.5 ? 1 : -1
+                });
+            }
+
+            // Drifting constellation nodes
+            const particles = [];
+            const count = Math.min(65, Math.floor((bgCanvas.width * bgCanvas.height) / 19000));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * bgCanvas.width,
+                    y: Math.random() * bgCanvas.height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 2 + 0.8
+                });
+            }
+
+            // Subtle shooting star
+            let meteor = {
+                x: Math.random() * bgCanvas.width,
+                y: Math.random() * (bgCanvas.height * 0.4),
+                len: 90,
+                speed: 9,
+                active: false,
+                timer: 140
+            };
+
+            function drawBg() {
+                bCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+                // 1) Twinkling stars
+                for (let i = 0; i < bgStars.length; i++) {
+                    const s = bgStars[i];
+                    s.alpha += s.speed * s.dir;
+                    if (s.alpha >= 1) { s.alpha = 1; s.dir = -1; }
+                    else if (s.alpha <= 0.1) { s.alpha = 0.1; s.dir = 1; }
+                    bCtx.beginPath();
+                    bCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    bCtx.fillStyle = `rgba(226, 232, 240, ${s.alpha})`;
+                    bCtx.fill();
+                }
+
+                // 2) Connected constellation nodes
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > bgCanvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > bgCanvas.height) p.vy *= -1;
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const q = particles[j];
+                        const dx = p.x - q.x;
+                        const dy = p.y - q.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 140) {
+                            bCtx.beginPath();
+                            bCtx.moveTo(p.x, p.y);
+                            bCtx.lineTo(q.x, q.y);
+                            bCtx.strokeStyle = accentColor;
+                            bCtx.globalAlpha = (1 - dist / 140) * 0.28;
+                            bCtx.lineWidth = 0.8;
+                            bCtx.stroke();
+                        }
+                    }
+
+                    bCtx.beginPath();
+                    bCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    bCtx.fillStyle = accentColor;
+                    bCtx.globalAlpha = 0.7;
+                    bCtx.fill();
+                }
+                bCtx.globalAlpha = 1;
+
+                // 3) Occasional shooting star
+                if (!meteor.active) {
+                    meteor.timer--;
+                    if (meteor.timer <= 0) {
+                        meteor.active = true;
+                        meteor.x = Math.random() * bgCanvas.width * 0.8;
+                        meteor.y = Math.random() * (bgCanvas.height * 0.35);
+                        meteor.timer = 180 + Math.random() * 180;
+                    }
+                } else {
+                    const grad = bCtx.createLinearGradient(meteor.x, meteor.y, meteor.x - meteor.len, meteor.y - meteor.len * 0.45);
+                    grad.addColorStop(0, accentColor);
+                    grad.addColorStop(1, 'transparent');
+                    bCtx.beginPath();
+                    bCtx.moveTo(meteor.x, meteor.y);
+                    bCtx.lineTo(meteor.x - meteor.len, meteor.y - meteor.len * 0.45);
+                    bCtx.strokeStyle = grad;
+                    bCtx.lineWidth = 1.6;
+                    bCtx.stroke();
+
+                    meteor.x += meteor.speed;
+                    meteor.y += meteor.speed * 0.45;
+                    if (meteor.x > bgCanvas.width + meteor.len || meteor.y > bgCanvas.height + meteor.len) {
+                        meteor.active = false;
+                    }
+                }
+
+                bgUniverseAnimId = requestAnimationFrame(drawBg);
+            }
+            drawBg();
+        }
+
+        function startTrackUniverse(accentColor) {
+            const uCanvas = document.getElementById('td-universe-canvas');
+            if (!uCanvas) return;
+            const uCtx = uCanvas.getContext('2d');
+            if (universeAnimId) cancelAnimationFrame(universeAnimId);
+
+            uCanvas.width = uCanvas.offsetWidth || 320;
+            uCanvas.height = uCanvas.offsetHeight || 320;
+
+            const nodes = [];
+            const nodeCount = 26;
+            for (let i = 0; i < nodeCount; i++) {
+                nodes.push({
+                    x: Math.random() * uCanvas.width,
+                    y: Math.random() * uCanvas.height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 1.8 + 0.6
+                });
+            }
+
+            function draw() {
+                uCtx.clearRect(0, 0, uCanvas.width, uCanvas.height);
+
+                // Update & draw constellation nodes
+                for (let i = 0; i < nodes.length; i++) {
+                    const n = nodes[i];
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    if (n.x < 0 || n.x > uCanvas.width) n.vx *= -1;
+                    if (n.y < 0 || n.y > uCanvas.height) n.vy *= -1;
+
+                    // Connect nearby stars into constellations
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const m = nodes[j];
+                        const dx = n.x - m.x;
+                        const dy = n.y - m.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 68) {
+                            uCtx.beginPath();
+                            uCtx.moveTo(n.x, n.y);
+                            uCtx.lineTo(m.x, m.y);
+                            uCtx.strokeStyle = accentColor;
+                            uCtx.globalAlpha = (1 - dist / 68) * 0.35;
+                            uCtx.lineWidth = 0.8;
+                            uCtx.stroke();
+                        }
+                    }
+
+                    uCtx.beginPath();
+                    uCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    uCtx.fillStyle = '#ffffff';
+                    uCtx.globalAlpha = 0.75;
+                    uCtx.fill();
+                }
+                uCtx.globalAlpha = 1;
+                universeAnimId = requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        function openTrackPage(num) {
+            const track = tracksData.find(t => t.num === num);
+            if (!track) return;
+            currentOpenTrackNum = num;
+            window.location.hash = `track-${num}`;
+
+            stopPreviewPlay();
+
+            // Populate artwork & metadata
+            document.getElementById('td-track-badge').textContent = `TRACK ${track.num} • ${track.phase}`;
+            document.getElementById('td-art-glow').style.backgroundColor = track.color;
+            document.getElementById('td-art-bg').style.background = `radial-gradient(circle at center, ${track.glow} 0%, transparent 70%)`;
+            document.getElementById('td-art-svg').style.color = track.color;
+            document.getElementById('td-art-num').textContent = track.num;
+            document.getElementById('td-art-phase').textContent = track.phase;
+
+            // Load uploaded cover image if available
+            const coverEl = document.getElementById('td-cover-img');
+            if (trackCovers[num]) {
+                coverEl.src = trackCovers[num];
+                coverEl.classList.remove('hidden');
+            } else {
+                coverEl.src = '';
+                coverEl.classList.add('hidden');
+            }
+            document.getElementById('td-orbit-1').style.borderColor = `${track.color}44`;
+            document.getElementById('td-orbit-2').style.borderColor = `${track.color}33`;
+            document.getElementById('td-display-date').textContent = `${track.displayDate} • ${track.phase}`;
+            document.getElementById('td-title-kr').textContent = track.titleKr || '';
+            document.getElementById('td-title-en').textContent = track.titleEn;
+            document.getElementById('td-tagline-border').style.borderColor = track.color;
+            document.getElementById('td-tagline-kr').textContent = track.taglineKr;
+            document.getElementById('td-tagline-en').textContent = track.taglineEn;
+            document.getElementById('td-concept-dot').style.backgroundColor = track.color;
+            document.getElementById('td-concept-dot').style.boxShadow = `0 0 12px ${track.color}`;
+            document.getElementById('td-progress-bar').style.backgroundColor = track.color;
+
+            const adminUploader = document.getElementById('td-admin-uploader');
+            if (adminUnlockAll) {
+                adminUploader.classList.remove('hidden');
+            } else {
+                adminUploader.classList.add('hidden');
+            }
+
+            // Update preview status
+            const saved = trackPreviews[num];
+            if (saved) {
+                document.getElementById('td-preview-range').textContent = `${formatSec(saved.startTime)} — ${formatSec(saved.startTime + 40)}`;
+                document.getElementById('td-audio-status').textContent = `AI selected peak 40s clip starting at ${formatSec(saved.startTime)}.`;
+            } else {
+                document.getElementById('td-preview-range').textContent = '00:00 — 00:40';
+                document.getElementById('td-audio-status').textContent = adminUnlockAll
+                    ? 'Sube el audio en el panel Admin para generar el preview automático de 40s.'
+                    : 'Official 40-second preview coming soon.';
+            }
+
+            document.getElementById('track-detail-view').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            startTrackUniverse(track.color);
+            startFullBgUniverse(track.color, track.glow);
+        }
+
+        function closeTrackPage() {
+            stopPreviewPlay();
+            if (universeAnimId) {
+                cancelAnimationFrame(universeAnimId);
+                universeAnimId = null;
+            }
+            if (bgUniverseAnimId) {
+                cancelAnimationFrame(bgUniverseAnimId);
+                bgUniverseAnimId = null;
+            }
+            document.getElementById('track-detail-view').classList.add('hidden');
+            document.body.style.overflow = '';
+            if (window.location.hash.startsWith('#track-')) {
+                try {
+                    window.location.hash = '';
+                } catch (e) {
+                    // Ignore hash update errors in restricted sandboxed contexts
+                }
+            }
+            currentOpenTrackNum = null;
+        }
+
+        async function handleAdminAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file || !currentOpenTrackNum) return;
+
+            const statusEl = document.getElementById('td-audio-status');
+            statusEl.textContent = 'Analizando audio con IA local para encontrar los 40s más intensos...';
+
+            try {
+                const audioUrl = URL.createObjectURL(file);
+                const arrayBuffer = await file.arrayBuffer();
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+                const channelData = audioBuffer.getChannelData(0);
+                const sampleRate = audioBuffer.sampleRate;
+                const totalDuration = audioBuffer.duration;
+                const clipLength = Math.min(40, totalDuration);
+
+                // Analyze RMS energy in 1-second windows to find peak 40s segment
+                const windowCount = Math.floor(totalDuration);
+                const energies = [];
+                for (let s = 0; s < windowCount; s++) {
+                    let sum = 0;
+                    const start = s * sampleRate;
+                    const end = Math.min(start + sampleRate, channelData.length);
+                    for (let i = start; i < end; i++) {
+                        sum += channelData[i] * channelData[i];
+                    }
+                    energies.push(Math.sqrt(sum / (end - start)));
+                }
+
+                let bestStart = 0;
+                let maxEnergy = -1;
+                const clipSec = Math.floor(clipLength);
+                for (let s = 0; s <= Math.max(0, windowCount - clipSec); s++) {
+                    let windowSum = 0;
+                    for (let k = 0; k < clipSec; k++) {
+                        windowSum += energies[s + k] || 0;
+                    }
+                    if (windowSum > maxEnergy) {
+                        maxEnergy = windowSum;
+                        bestStart = s;
+                    }
+                }
+
+                trackPreviews[currentOpenTrackNum] = { audioUrl, startTime: bestStart, duration: clipLength };
+                document.getElementById('td-preview-range').textContent = `${formatSec(bestStart)} — ${formatSec(bestStart + clipLength)}`;
+                statusEl.textContent = `IA seleccionó el mejor clip de 40s: ${formatSec(bestStart)} a ${formatSec(bestStart + clipLength)}.`;
+            } catch (err) {
+                console.error(err);
+                statusEl.textContent = 'No se pudo analizar el audio. Intenta con un archivo .mp3 o .wav válido.';
+            }
+        }
+
+        function togglePreviewPlay() {
+            const saved = trackPreviews[currentOpenTrackNum];
+            if (!saved) {
+                document.getElementById('td-audio-status').textContent = adminUnlockAll
+                    ? 'Primero sube un archivo de audio en el panel Admin.'
+                    : 'Preview audio not yet uploaded.';
+                return;
+            }
+
+            if (!previewAudio.paused && previewAudio.src === saved.audioUrl) {
+                stopPreviewPlay();
+                return;
+            }
+
+            previewAudio.src = saved.audioUrl;
+            previewAudio.currentTime = saved.startTime;
+            previewAudio.play();
+            document.getElementById('td-play-icon').innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+
+            clearInterval(previewTimer);
+            previewTimer = setInterval(() => {
+                const elapsed = previewAudio.currentTime - saved.startTime;
+                const pct = Math.min(100, Math.max(0, (elapsed / saved.duration) * 100));
+                document.getElementById('td-progress-bar').style.width = `${pct}%`;
+                document.getElementById('td-current-time').textContent = formatSec(Math.max(0, elapsed));
+
+                if (elapsed >= saved.duration || previewAudio.ended) {
+                    stopPreviewPlay();
+                }
+            }, 100);
+        }
+
+        function stopPreviewPlay() {
+            previewAudio.pause();
+            clearInterval(previewTimer);
+            const icon = document.getElementById('td-play-icon');
+            if (icon) icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+            const bar = document.getElementById('td-progress-bar');
+            if (bar) bar.style.width = '0%';
+            const timeEl = document.getElementById('td-current-time');
+            if (timeEl) timeEl.textContent = '00:00';
+        }
+
+        /* =========================================================
+           2. LIVE COUNTDOWN TO ALBUM RELEASE (JAN 29, 2027)
+        ========================================================= */
+        const finalReleaseDate = new Date('2027-01-29T00:00:00-05:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = finalReleaseDate - now;
+
+            if (distance < 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        function updateTrackCountdowns() {
+            const els = document.querySelectorAll('.track-countdown');
+            let shouldReRender = false;
+            els.forEach(el => {
+                const unlockStr = el.getAttribute('data-unlock');
+                if (!unlockStr) return;
+                const targetMs = new Date(unlockStr).getTime();
+                if (new Date().getTime() >= targetMs) {
+                    shouldReRender = true;
+                } else {
+                    el.textContent = formatRemainingTime(targetMs);
+                }
+            });
+            if (shouldReRender) {
+                renderTracks();
+                renderSchedule();
+            }
+        }
+
+        /* =========================================================
+           3. PRE-SAVE MODAL CONTROLS
+        ========================================================= */
+        function openPreSaveModal() {
+            const modal = document.getElementById('presave-modal');
+            document.getElementById('presave-options').classList.remove('hidden');
+            document.getElementById('presave-success').classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreSaveModal() {
+            const modal = document.getElementById('presave-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmPreSave(platform) {
+            document.getElementById('presave-options').classList.add('hidden');
+            document.getElementById('presave-success').classList.remove('hidden');
+            document.getElementById('presave-platform-msg').textContent = 
+                `Thank you! Andrew Star's 1st Mini Album [달의 지배] will be automatically added to your ${platform} library via Symphonic on January 29, 2027.`;
+        }
+
+        /* =========================================================
+           4. STARFIELD CANVAS ANIMATION
+        ========================================================= */
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const starCount = Math.min(180, Math.floor((canvas.width * canvas.height) / 9000));
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.3 + 0.2,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.008 + 0.002,
+                    direction: Math.random() > 0.5 ? 1 : -1
+                });
+            }
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(star => {
+                star.alpha += star.speed * star.direction;
+                if (star.alpha >= 1) {
+                    star.alpha = 1;
+                    star.direction = -1;
+                } else if (star.alpha <= 0.1) {
+                    star.alpha = 0.1;
+                    star.direction = 1;
+                }
+
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(226, 232, 240, ${star.alpha})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateStars);
+        }
+
+        /* =========================================================
+           5. SCROLL REVEAL OBSERVER
+        ========================================================= */
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        /* =========================================================
+           6. COSMIC MINI-GAME: LUNAR CATCH
+        ========================================================= */
+        const gCanvas = document.getElementById('lunar-game-canvas');
+        const gCtx = gCanvas ? gCanvas.getContext('2d') : null;
+        let gameRunning = false;
+        let gameScore = 0;
+        let gameBest = Number(localStorage.getItem('lunar_catch_best') || 0);
+        let gameLives = 3;
+        let gameAnimId = null;
+        let gameObjects = [];
+        let gameSpawnTimer = 0;
+        let player = { x: 0, y: 0, width: 64, height: 22 };
+        let keys = { left: false, right: false };
+
+        function resizeGameCanvas() {
+            if (!gCanvas) return;
+            gCanvas.width = gCanvas.offsetWidth || 600;
+            gCanvas.height = gCanvas.offsetHeight || 300;
+            player.x = gCanvas.width / 2;
+            player.y = gCanvas.height - 34;
+        }
+
+        function updateGameHUD() {
+            const scoreEl = document.getElementById('game-score');
+            const bestEl = document.getElementById('game-best');
+            const livesEl = document.getElementById('game-lives');
+            if (scoreEl) scoreEl.textContent = gameScore;
+            if (bestEl) bestEl.textContent = gameBest;
+            if (livesEl) {
+                livesEl.innerHTML = Array.from({ length: 3 }, (_, i) =>
+                    `<span class="${i < gameLives ? 'text-rose-400' : 'text-slate-700'}">&#9829;</span>`
+                ).join('');
+            }
+        }
+
+        function startLunarGame() {
+            if (!gCanvas) return;
+            resizeGameCanvas();
+            gameScore = 0;
+            gameLives = 3;
+            gameObjects = [];
+            gameSpawnTimer = 0;
+            gameRunning = true;
+            updateGameHUD();
+            document.getElementById('game-overlay').classList.add('hidden');
+            if (gameAnimId) cancelAnimationFrame(gameAnimId);
+            gameLoop();
+        }
+
+        function endLunarGame() {
+            gameRunning = false;
+            if (gameScore > gameBest) {
+                gameBest = gameScore;
+                localStorage.setItem('lunar_catch_best', String(gameBest));
+            }
+            updateGameHUD();
+            const overlay = document.getElementById('game-overlay');
+            document.getElementById('game-overlay-sub').textContent = 'Juego Terminado';
+            document.getElementById('game-overlay-title').textContent = `SCORE: ${gameScore}`;
+            document.getElementById('game-overlay-msg').innerHTML =
+                `<p class="text-center">${gameScore >= gameBest && gameScore > 0 ? '¡Nuevo récord bajo la corona lunar!' : 'Sigue atrapando estrellas para alcanzar la corona.'}</p>`;
+            overlay.classList.remove('hidden');
+        }
+
+        function spawnGameObject() {
+            const roll = Math.random();
+            let type = 'star';
+            if (roll > 0.82) type = 'gem';
+            else if (roll > 0.62) type = 'meteor';
+
+            gameObjects.push({
+                x: Math.random() * (gCanvas.width - 36) + 18,
+                y: -20,
+                speed: 2.2 + Math.random() * 2.1 + Math.min(2.5, gameScore / 250),
+                r: type === 'gem' ? 11 : type === 'meteor' ? 13 : 9,
+                type
+            });
+        }
+
+        function drawCrownPlayer() {
+            const x = player.x;
+            const y = player.y;
+            const w = player.width;
+            gCtx.save();
+            gCtx.shadowColor = '#93c5fd';
+            gCtx.shadowBlur = 16;
+            gCtx.fillStyle = '#e2e8f0';
+            gCtx.strokeStyle = '#93c5fd';
+            gCtx.lineWidth = 1.5;
+
+            gCtx.beginPath();
+            gCtx.moveTo(x - w / 2, y + 8);
+            gCtx.lineTo(x - w / 2 + 4, y - 10);
+            gCtx.lineTo(x - w / 4, y - 1);
+            gCtx.lineTo(x, y - 15);
+            gCtx.lineTo(x + w / 4, y - 1);
+            gCtx.lineTo(x + w / 2 - 4, y - 10);
+            gCtx.lineTo(x + w / 2, y + 8);
+            gCtx.closePath();
+            gCtx.fill();
+            gCtx.stroke();
+            gCtx.restore();
+        }
+
+        function gameLoop() {
+            if (!gameRunning || !gCtx) return;
+            gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+
+            // Keyboard movement
+            const moveSpeed = 6.5;
+            if (keys.left) player.x = Math.max(player.width / 2, player.x - moveSpeed);
+            if (keys.right) player.x = Math.min(gCanvas.width - player.width / 2, player.x + moveSpeed);
+
+            // Spawn falling items
+            gameSpawnTimer++;
+            const spawnRate = Math.max(24, 48 - Math.floor(gameScore / 80));
+            if (gameSpawnTimer >= spawnRate) {
+                spawnGameObject();
+                gameSpawnTimer = 0;
+            }
+
+            // Update & draw objects
+            for (let i = gameObjects.length - 1; i >= 0; i--) {
+                const obj = gameObjects[i];
+                obj.y += obj.speed;
+
+                // Draw item
+                gCtx.save();
+                if (obj.type === 'star') {
+                    gCtx.fillStyle = '#93c5fd';
+                    gCtx.shadowColor = '#60a5fa';
+                    gCtx.shadowBlur = 14;
+                    gCtx.beginPath();
+                    gCtx.arc(obj.x, obj.y, obj.r, 0, Math.PI * 2);
+                    gCtx.fill();
+                } else if (obj.type === 'gem') {
+                    gCtx.fillStyle = '#fbbf24';
+                    gCtx.shadowColor = '#f59e0b';
+                    gCtx.shadowBlur = 16;
+                    gCtx.beginPath();
+                    gCtx.moveTo(obj.x, obj.y - obj.r);
+                    gCtx.lineTo(obj.x + obj.r, obj.y);
+                    gCtx.lineTo(obj.x, obj.y + obj.r);
+                    gCtx.lineTo(obj.x - obj.r, obj.y);
+                    gCtx.closePath();
+                    gCtx.fill();
+                } else {
+                    gCtx.fillStyle = '#f87171';
+                    gCtx.shadowColor = '#dc2626';
+                    gCtx.shadowBlur = 12;
+                    gCtx.beginPath();
+                    gCtx.arc(obj.x, obj.y, obj.r, 0, Math.PI * 2);
+                    gCtx.fill();
+                    gCtx.strokeStyle = '#450a0a';
+                    gCtx.lineWidth = 2;
+                    gCtx.stroke();
+                }
+                gCtx.restore();
+
+                // Collision check with Crown
+                const hitX = Math.abs(obj.x - player.x) < player.width / 2 + obj.r * 0.6;
+                const hitY = Math.abs(obj.y - player.y) < player.height / 2 + obj.r;
+                if (hitX && hitY) {
+                    if (obj.type === 'star') gameScore += 10;
+                    else if (obj.type === 'gem') gameScore += 30;
+                    else {
+                        gameLives--;
+                        if (gameLives <= 0) {
+                            endLunarGame();
+                            return;
+                        }
+                    }
+                    updateGameHUD();
+                    gameObjects.splice(i, 1);
+                    continue;
+                }
+
+                if (obj.y > gCanvas.height + 24) {
+                    gameObjects.splice(i, 1);
+                }
+            }
+
+            drawCrownPlayer();
+            gameAnimId = requestAnimationFrame(gameLoop);
+        }
+
+        if (gCanvas) {
+            const setPointerX = (clientX) => {
+                const rect = gCanvas.getBoundingClientRect();
+                const relX = clientX - rect.left;
+                player.x = Math.max(player.width / 2, Math.min(gCanvas.width - player.width / 2, relX));
+            };
+            gCanvas.addEventListener('mousemove', (e) => { if (gameRunning) setPointerX(e.clientX); });
+            gCanvas.addEventListener('touchmove', (e) => {
+                if (gameRunning && e.touches[0]) {
+                    e.preventDefault();
+                    setPointerX(e.touches[0].clientX);
+                }
+            }, { passive: false });
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') keys.left = true;
+            if (e.key === 'ArrowRight') keys.right = true;
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                e.preventDefault();
+                const bar = document.getElementById('admin-controls-bar');
+                if (bar) toggleAdminBarVisibility(bar.classList.contains('hidden'));
+            }
+        });
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft') keys.left = false;
+            if (e.key === 'ArrowRight') keys.right = false;
+        });
+
+        /* =========================================================
+           7. SECOND COSMIC MINI-GAME: ECLIPSE RUNNER
+        ========================================================= */
+        const erCanvas = document.getElementById('eclipse-runner-canvas');
+        const erCtx = erCanvas ? erCanvas.getContext('2d') : null;
+        let erRunning = false;
+        let erScore = 0;
+        let erBest = Number(localStorage.getItem('eclipse_runner_best') || 0);
+        let erShield = 100;
+        let erWave = 1;
+        let erAnimId = null;
+        let erFrame = 0;
+        let erShip = { x: 0, y: 0, w: 38, h: 40, doubleShotTimer: 0 };
+        let erLasers = [];
+        let erEnemies = [];
+        let erParticles = [];
+        let erPowerups = [];
+        let erStars = [];
+
+        function resizeErCanvas() {
+            if (!erCanvas) return;
+            erCanvas.width = erCanvas.offsetWidth || 640;
+            erCanvas.height = erCanvas.offsetHeight || 360;
+            erShip.x = erCanvas.width / 2;
+            erShip.y = erCanvas.height - 46;
+            erStars = Array.from({ length: 45 }, () => ({
+                x: Math.random() * erCanvas.width,
+                y: Math.random() * erCanvas.height,
+                s: Math.random() * 1.8 + 0.5,
+                v: Math.random() * 2 + 1
+            }));
+        }
+
+        function updateErHUD() {
+            const s = document.getElementById('er-score');
+            const b = document.getElementById('er-best');
+            const w = document.getElementById('er-wave');
+            const sh = document.getElementById('er-shield-bar');
+            if (s) s.textContent = erScore;
+            if (b) b.textContent = erBest;
+            if (w) w.textContent = erWave;
+            if (sh) sh.style.width = `${Math.max(0, Math.min(100, erShield))}%`;
+        }
+
+        function spawnErExplosion(x, y, color) {
+            for (let i = 0; i < 12; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = Math.random() * 3.5 + 1;
+                erParticles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 24, color });
+            }
+        }
+
+        function startEclipseRunner() {
+            if (!erCanvas) return;
+            resizeErCanvas();
+            erRunning = true;
+            erScore = 0;
+            erShield = 100;
+            erWave = 1;
+            erFrame = 0;
+            erShip.doubleShotTimer = 0;
+            erLasers = [];
+            erEnemies = [];
+            erParticles = [];
+            erPowerups = [];
+            updateErHUD();
+            document.getElementById('er-overlay').classList.add('hidden');
+            if (erAnimId) cancelAnimationFrame(erAnimId);
+            erLoop();
+        }
+
+        function endEclipseRunner() {
+            erRunning = false;
+            if (erScore > erBest) {
+                erBest = erScore;
+                localStorage.setItem('eclipse_runner_best', String(erBest));
+            }
+            updateErHUD();
+            document.getElementById('er-overlay-sub').textContent = 'Misión Finalizada';
+            document.getElementById('er-overlay-title').textContent = `SCORE: ${erScore}`;
+            document.getElementById('er-overlay-msg').innerHTML =
+                `<p class="text-center">Llegaste a la <strong class="text-amber-300">Oleada ${erWave}</strong>. ${erScore >= erBest && erScore > 0 ? '¡Nuevo récord!' : 'Intenta superar tu marca.'}</p>`;
+            document.getElementById('er-overlay').classList.remove('hidden');
+        }
+
+        function drawErShip() {
+            const { x, y, w, h } = erShip;
+            erCtx.save();
+            erCtx.shadowColor = erShip.doubleShotTimer > 0 ? '#22d3ee' : '#c084fc';
+            erCtx.shadowBlur = 16;
+            erCtx.fillStyle = '#e2e8f0';
+            erCtx.beginPath();
+            erCtx.moveTo(x, y - h / 2);
+            erCtx.lineTo(x + w / 2, y + h / 2);
+            erCtx.lineTo(x, y + h / 4);
+            erCtx.lineTo(x - w / 2, y + h / 2);
+            erCtx.closePath();
+            erCtx.fill();
+
+            erCtx.fillStyle = '#60a5fa';
+            erCtx.beginPath();
+            erCtx.arc(x, y + 2, 5, 0, Math.PI * 2);
+            erCtx.fill();
+            erCtx.restore();
+        }
+
+        function erLoop() {
+            if (!erRunning || !erCtx) return;
+            erFrame++;
+            erCtx.clearRect(0, 0, erCanvas.width, erCanvas.height);
+
+            // Scrolling space background stars
+            erCtx.fillStyle = 'rgba(226, 232, 240, 0.45)';
+            erStars.forEach(st => {
+                st.y += st.v + erWave * 0.25;
+                if (st.y > erCanvas.height) { st.y = 0; st.x = Math.random() * erCanvas.width; }
+                erCtx.fillRect(st.x, st.y, st.s, st.s);
+            });
+
+            // Keyboard ship movement
+            if (keys.left) erShip.x = Math.max(22, erShip.x - 7);
+            if (keys.right) erShip.x = Math.min(erCanvas.width - 22, erShip.x + 7);
+            if (erShip.doubleShotTimer > 0) erShip.doubleShotTimer--;
+
+            // Auto-fire lasers
+            if (erFrame % 11 === 0) {
+                if (erShip.doubleShotTimer > 0) {
+                    erLasers.push({ x: erShip.x - 10, y: erShip.y - 16, v: 9 });
+                    erLasers.push({ x: erShip.x + 10, y: erShip.y - 16, v: 9 });
+                } else {
+                    erLasers.push({ x: erShip.x, y: erShip.y - 18, v: 9 });
+                }
+            }
+
+            // Spawn enemies scaled by wave
+            erWave = 1 + Math.floor(erScore / 250);
+            const enemyInterval = Math.max(20, 44 - erWave * 3);
+            if (erFrame % enemyInterval === 0) {
+                const isHeavy = Math.random() > 0.72;
+                erEnemies.push({
+                    x: Math.random() * (erCanvas.width - 48) + 24,
+                    y: -24,
+                    r: isHeavy ? 20 : 13,
+                    hp: isHeavy ? 2 : 1,
+                    v: (isHeavy ? 1.8 : 2.8) + Math.min(3, erWave * 0.3),
+                    heavy: isHeavy
+                });
+            }
+
+            // Update lasers
+            for (let i = erLasers.length - 1; i >= 0; i--) {
+                const l = erLasers[i];
+                l.y -= l.v;
+                erCtx.fillStyle = erShip.doubleShotTimer > 0 ? '#22d3ee' : '#93c5fd';
+                erCtx.fillRect(l.x - 2, l.y - 8, 4, 14);
+                if (l.y < -15) erLasers.splice(i, 1);
+            }
+
+            // Update enemies & collisions
+            for (let i = erEnemies.length - 1; i >= 0; i--) {
+                const en = erEnemies[i];
+                en.y += en.v;
+
+                erCtx.save();
+                erCtx.fillStyle = en.heavy ? '#a855f7' : '#f87171';
+                erCtx.shadowColor = en.heavy ? '#9333ea' : '#dc2626';
+                erCtx.shadowBlur = 12;
+                erCtx.beginPath();
+                erCtx.arc(en.x, en.y, en.r, 0, Math.PI * 2);
+                erCtx.fill();
+                erCtx.restore();
+
+                // Hit by laser
+                let destroyed = false;
+                for (let j = erLasers.length - 1; j >= 0; j--) {
+                    const l = erLasers[j];
+                    const dist = Math.hypot(l.x - en.x, l.y - en.y);
+                    if (dist < en.r + 5) {
+                        erLasers.splice(j, 1);
+                        en.hp--;
+                        if (en.hp <= 0) {
+                            erScore += en.heavy ? 30 : 15;
+                            spawnErExplosion(en.x, en.y, en.heavy ? '#c084fc' : '#f87171');
+                            if (Math.random() < 0.14) {
+                                erPowerups.push({ x: en.x, y: en.y, type: Math.random() > 0.5 ? 'shield' : 'double', v: 2.3 });
+                            }
+                            erEnemies.splice(i, 1);
+                            destroyed = true;
+                            updateErHUD();
+                        }
+                        break;
+                    }
+                }
+                if (destroyed) continue;
+
+                // Hit player ship
+                if (Math.hypot(erShip.x - en.x, erShip.y - en.y) < en.r + 16) {
+                    erShield -= en.heavy ? 25 : 18;
+                    spawnErExplosion(en.x, en.y, '#ef4444');
+                    erEnemies.splice(i, 1);
+                    updateErHUD();
+                    if (erShield <= 0) { endEclipseRunner(); return; }
+                    continue;
+                }
+
+                if (en.y > erCanvas.height + 24) {
+                    erEnemies.splice(i, 1);
+                }
+            }
+
+            // Update power-ups
+            for (let i = erPowerups.length - 1; i >= 0; i--) {
+                const p = erPowerups[i];
+                p.y += p.v;
+                erCtx.save();
+                erCtx.fillStyle = p.type === 'shield' ? '#34d399' : '#22d3ee';
+                erCtx.shadowColor = erCtx.fillStyle;
+                erCtx.shadowBlur = 14;
+                erCtx.beginPath();
+                erCtx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+                erCtx.fill();
+                erCtx.restore();
+
+                if (Math.hypot(erShip.x - p.x, erShip.y - p.y) < 26) {
+                    if (p.type === 'shield') erShield = Math.min(100, erShield + 22);
+                    else erShip.doubleShotTimer = 360;
+                    updateErHUD();
+                    erPowerups.splice(i, 1);
+                    continue;
+                }
+                if (p.y > erCanvas.height + 16) erPowerups.splice(i, 1);
+            }
+
+            // Particles
+            for (let i = erParticles.length - 1; i >= 0; i--) {
+                const pt = erParticles[i];
+                pt.x += pt.vx;
+                pt.y += pt.vy;
+                pt.life--;
+                erCtx.globalAlpha = Math.max(0, pt.life / 24);
+                erCtx.fillStyle = pt.color;
+                erCtx.fillRect(pt.x, pt.y, 3, 3);
+                erCtx.globalAlpha = 1;
+                if (pt.life <= 0) erParticles.splice(i, 1);
+            }
+
+            drawErShip();
+            erAnimId = requestAnimationFrame(erLoop);
+        }
+
+        if (erCanvas) {
+            const setErX = (clientX) => {
+                const rect = erCanvas.getBoundingClientRect();
+                erShip.x = Math.max(22, Math.min(erCanvas.width - 22, clientX - rect.left));
+            };
+            erCanvas.addEventListener('mousemove', (e) => { if (erRunning) setErX(e.clientX); });
+            erCanvas.addEventListener('touchmove', (e) => {
+                if (erRunning && e.touches[0]) {
+                    e.preventDefault();
+                    setErX(e.touches[0].clientX);
+                }
+            }, { passive: false });
+        }
+
+        /* =========================================================
+           8. THIRD COSMIC MINI-GAME: LUNAR CRUSH (MATCH-3, 10 LEVELS, BOMBS & LYRIC CLUES)
+        ========================================================= */
+        const lcSize = 6;
+        const lcAllSymbols = ['🌙', '👑', '✨', '🌑', '💜', '❤️', '💎', '🪐', '🔥'];
+        const lcBombSymbol = '💣';
+        const lcLevels = [
+            { level: 1, target: 120, moves: 15, symbolCount: 5, track: '01 • ECLIPSE MODE', clue: '어둠이 삼켜버린 빛의 순간 — "The eclipse takes over the light"' },
+            { level: 2, target: 190, moves: 16, symbolCount: 5, track: '02 • SHADOW OF THE MOON', clue: '달의 그림자 아래 춤을 춰 — "Dancing beneath the shadow of the moon"' },
+            { level: 3, target: 260, moves: 16, symbolCount: 6, track: '03 • NEON SHADOWS', clue: '네온의 빛 속에 번지는 그림자 — "Neon shadows moving in the dark"' },
+            { level: 4, target: 340, moves: 17, symbolCount: 6, track: '04 • CROWN OF FIRE', clue: '타올라 더 높이 — "Crown on fire, light it higher"' },
+            { level: 5, target: 420, moves: 18, symbolCount: 7, track: '05 • ELECTRIC VEINS', clue: '심장 속으로 흐르는 전류 — "High voltage running through the dark"' },
+            { level: 6, target: 510, moves: 18, symbolCount: 7, track: '06 • WHISPERS IN THE STATIC', clue: '정적 속에 번지는 네 목소리 — "Whispers in the static, calling out to me"' },
+            { level: 7, target: 610, moves: 19, symbolCount: 8, track: '07 • CROWN OF TEARS', clue: '슬픔이 빚어낸 왕관을 쓰고 — "Wearing a crown forged of tears"' },
+            { level: 8, target: 720, moves: 20, symbolCount: 8, track: '08 • AFTERGLOW', clue: '여운이 남긴 찬란한 빛 — "Lingering light in the afterglow"' },
+            { level: 9, target: 850, moves: 21, symbolCount: 9, track: '09 • SPARK OF THE GALAXY', clue: '은하수를 수놓은 불꽃 — "Spark of the galaxy"' },
+            { level: 10, target: 1000, moves: 22, symbolCount: 9, track: '10 • CRIMSON HEART', clue: '붉게 타오르는 심장의 박동 — "Beating heart in crimson fire"' }
+        ];
+        let lcGrid = [];
+        let lcSelected = null;
+        let lcLevel = 1;
+        let lcScore = 0;
+        let lcMoves = 15;
+        let lcBusy = false;
+
+        function lcGetActiveSymbols() {
+            const cfg = lcLevels[lcLevel - 1] || lcLevels[0];
+            return lcAllSymbols.slice(0, cfg.symbolCount);
+        }
+
+        function lcUpdateHUD() {
+            const cfg = lcLevels[lcLevel - 1] || lcLevels[0];
+            document.getElementById('lc-level').textContent = lcLevel;
+            document.getElementById('lc-score').textContent = lcScore;
+            document.getElementById('lc-target').textContent = cfg.target;
+            document.getElementById('lc-moves').textContent = lcMoves;
+        }
+
+        function lcRandomSym() {
+            const pool = lcGetActiveSymbols();
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        function lcCreateBoard() {
+            lcGrid = [];
+            for (let r = 0; r < lcSize; r++) {
+                const row = [];
+                for (let c = 0; c < lcSize; c++) {
+                    let sym;
+                    do {
+                        sym = lcRandomSym();
+                    } while (
+                        (c >= 2 && row[c - 1] === sym && row[c - 2] === sym) ||
+                        (r >= 2 && lcGrid[r - 1][c] === sym && lcGrid[r - 2][c] === sym)
+                    );
+                    row.push(sym);
+                }
+                lcGrid.push(row);
+            }
+        }
+
+        function lcRenderBoard() {
+            const boardEl = document.getElementById('lc-board');
+            if (!boardEl) return;
+            boardEl.innerHTML = '';
+            for (let r = 0; r < lcSize; r++) {
+                for (let c = 0; c < lcSize; c++) {
+                    const cell = document.createElement('button');
+                    const isSel = lcSelected && lcSelected.r === r && lcSelected.c === c;
+                    const isBomb = lcGrid[r][c] === lcBombSymbol;
+                    cell.className = `rounded-xl flex items-center justify-center text-xl sm:text-2xl transition-all duration-150 select-none ${
+                        isBomb
+                            ? 'bg-rose-500/25 border-2 border-amber-300 shadow-[0_0_16px_rgba(244,63,94,0.55)] animate-pulse'
+                            : isSel
+                                ? 'bg-amber-300/25 border-2 border-amber-300 scale-105 shadow-[0_0_15px_rgba(251,191,36,0.4)]'
+                                : 'bg-white/[0.04] border border-white/10 hover:bg-white/10'
+                    }`;
+                    cell.textContent = lcGrid[r][c];
+                    cell.onclick = () => lcHandleClick(r, c);
+                    boardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function lcFindMatches() {
+            const matched = new Set();
+            // Horizontal
+            for (let r = 0; r < lcSize; r++) {
+                for (let c = 0; c < lcSize - 2; c++) {
+                    const s = lcGrid[r][c];
+                    if (s && s !== lcBombSymbol && s === lcGrid[r][c + 1] && s === lcGrid[r][c + 2]) {
+                        matched.add(`${r},${c}`);
+                        matched.add(`${r},${c + 1}`);
+                        matched.add(`${r},${c + 2}`);
+                    }
+                }
+            }
+            // Vertical
+            for (let c = 0; c < lcSize; c++) {
+                for (let r = 0; r < lcSize - 2; r++) {
+                    const s = lcGrid[r][c];
+                    if (s && s !== lcBombSymbol && s === lcGrid[r + 1][c] && s === lcGrid[r + 2][c]) {
+                        matched.add(`${r},${c}`);
+                        matched.add(`${r + 1},${c}`);
+                        matched.add(`${r + 2},${c}`);
+                    }
+                }
+            }
+            return Array.from(matched).map(k => {
+                const [r, c] = k.split(',').map(Number);
+                return { r, c };
+            });
+        }
+
+        async function lcDetonateBomb(centerR, centerC) {
+            lcBusy = true;
+            let cleared = 0;
+            for (let dr = -1; dr <= 1; dr++) {
+                for (let dc = -1; dc <= 1; dc++) {
+                    const nr = centerR + dr;
+                    const nc = centerC + dc;
+                    if (nr >= 0 && nr < lcSize && nc >= 0 && nc < lcSize && lcGrid[nr][nc] !== null) {
+                        lcGrid[nr][nc] = null;
+                        cleared++;
+                    }
+                }
+            }
+            lcScore += cleared * 15;
+            lcRenderBoard();
+            lcUpdateHUD();
+            await new Promise(res => setTimeout(res, 260));
+            lcDropAndRefill();
+            lcRenderBoard();
+            await new Promise(res => setTimeout(res, 180));
+            await lcResolveMatches();
+        }
+
+        function lcDropAndRefill() {
+            for (let c = 0; c < lcSize; c++) {
+                let writeRow = lcSize - 1;
+                for (let r = lcSize - 1; r >= 0; r--) {
+                    if (lcGrid[r][c] !== null) {
+                        lcGrid[writeRow][c] = lcGrid[r][c];
+                        writeRow--;
+                    }
+                }
+                while (writeRow >= 0) {
+                    lcGrid[writeRow][c] = lcRandomSym();
+                    writeRow--;
+                }
+            }
+        }
+
+        async function lcResolveMatches() {
+            lcBusy = true;
+            let matches = lcFindMatches();
+            let combo = 0;
+            while (matches.length > 0) {
+                combo++;
+                lcScore += matches.length * 10 * combo;
+                const spawnBomb = matches.length >= 4;
+                const bombSpot = spawnBomb ? matches[0] : null;
+
+                matches.forEach(({ r, c }) => { lcGrid[r][c] = null; });
+                if (bombSpot) {
+                    lcGrid[bombSpot.r][bombSpot.c] = lcBombSymbol;
+                }
+
+                lcRenderBoard();
+                lcUpdateHUD();
+                await new Promise(res => setTimeout(res, 220));
+                lcDropAndRefill();
+                lcRenderBoard();
+                await new Promise(res => setTimeout(res, 180));
+                matches = lcFindMatches();
+            }
+            lcBusy = false;
+            lcCheckEnd();
+        }
+
+        function lcCheckEnd() {
+            const cfg = lcLevels[lcLevel - 1] || lcLevels[0];
+            const overlay = document.getElementById('lc-overlay');
+            const sub = document.getElementById('lc-overlay-sub');
+            const title = document.getElementById('lc-overlay-title');
+            const msg = document.getElementById('lc-overlay-msg');
+            const btn = document.getElementById('lc-overlay-btn');
+
+            if (lcScore >= cfg.target) {
+                if (lcLevel < lcLevels.length) {
+                    sub.textContent = '¡Nivel Superado! • Pista Oculta';
+                    title.textContent = `NIVEL ${lcLevel} COMPLETO`;
+                    msg.innerHTML = `
+                        <p class="text-center mb-2">Alcanzaste <strong class="text-amber-300">${lcScore} pts</strong>.</p>
+                        <div class="p-3 rounded-lg bg-blue-500/10 border border-blue-400/25 text-center">
+                            <p class="text-[10px] tracking-[0.22em] uppercase text-blue-300 mb-1.5">Pista del Álbum</p>
+                            <p class="text-xs text-slate-200 italic">${cfg.clue}</p>
+                        </div>
+                    `;
+                    btn.textContent = `Siguiente Nivel (${lcLevel + 1})`;
+                    btn.onclick = () => startLunarCrush(lcLevel + 1);
+                } else {
+                    sub.textContent = 'Victoria Total • 10/10';
+                    title.textContent = 'REINADO LUNAR';
+                    msg.innerHTML = `
+                        <p class="text-center mb-2">¡Completaste los 10 niveles de <strong>LUNAR CRUSH</strong>! Pts: <strong class="text-amber-300">${lcScore}</strong>.</p>
+                        <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-400/25 text-center">
+                            <p class="text-[10px] tracking-[0.22em] uppercase text-rose-300 mb-1.5">Pista Final del Álbum</p>
+                            <p class="text-xs text-slate-200 italic">${cfg.clue}</p>
+                        </div>
+                    `;
+                    btn.textContent = 'Jugar de Nuevo';
+                    btn.onclick = () => startLunarCrush(1);
+                }
+                overlay.classList.remove('hidden');
+            } else if (lcMoves <= 0) {
+                sub.textContent = 'Sin Movimientos';
+                title.textContent = 'INTENTA DE NUEVO';
+                msg.innerHTML = `<p class="text-center">Hiciste <strong class="text-white">${lcScore}</strong> de ${cfg.target} puntos necesarios.</p>`;
+                btn.textContent = `Reintentar Nivel ${lcLevel}`;
+                btn.onclick = () => startLunarCrush(lcLevel);
+                overlay.classList.remove('hidden');
+            }
+        }
+
+        async function lcHandleClick(r, c) {
+            if (lcBusy || lcMoves <= 0) return;
+
+            // Tap bomb directly to detonate 3x3
+            if (lcGrid[r][c] === lcBombSymbol) {
+                lcSelected = null;
+                lcMoves--;
+                lcUpdateHUD();
+                await lcDetonateBomb(r, c);
+                return;
+            }
+
+            if (!lcSelected) {
+                lcSelected = { r, c };
+                lcRenderBoard();
+                return;
+            }
+            const dist = Math.abs(lcSelected.r - r) + Math.abs(lcSelected.c - c);
+            if (dist === 0) {
+                lcSelected = null;
+                lcRenderBoard();
+                return;
+            }
+            if (dist !== 1) {
+                lcSelected = { r, c };
+                lcRenderBoard();
+                return;
+            }
+
+            // Swap
+            const r1 = lcSelected.r, c1 = lcSelected.c;
+            lcSelected = null;
+            [lcGrid[r1][c1], lcGrid[r][c]] = [lcGrid[r][c], lcGrid[r1][c1]];
